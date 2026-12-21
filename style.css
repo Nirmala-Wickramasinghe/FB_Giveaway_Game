@@ -1,0 +1,656 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --red: #ed2939;
+  --navy: #101c35;
+  --panel: #1a2b49;
+  --muted: #aebbd0;
+  --white: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px 14px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 85% 5%, #ed293927, transparent 32%),
+    var(--navy);
+  color: var(--white);
+  font-family: Poppins, Arial, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app {
+  width: min(100%, 560px);
+  min-height: 650px;
+  position: relative;
+}
+
+/* ==============================
+   HEADER AND CHRISTMAS LOGO
+============================== */
+
+.topbar {
+  height: 55px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 140px;
+  height: 55px;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 5px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.campaign,
+.eyebrow,
+.step {
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  font-weight: 800;
+  color: #ff7883;
+}
+
+.campaign {
+  border: 1px solid #ed293955;
+  border-radius: 30px;
+  padding: 8px 12px;
+}
+
+/* ==============================
+   SCREEN NAVIGATION
+============================== */
+
+.screen {
+  display: none;
+  text-align: center;
+  padding: 24px 10px 30px;
+  animation: appear .35s ease;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==============================
+   HEADINGS AND TEXT
+============================== */
+
+h1 {
+  font-size: clamp(34px, 8vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+  margin: 15px 0 8px;
+  font-weight: 900;
+}
+
+h1 span {
+  color: var(--red);
+}
+
+h2 {
+  font-size: 30px;
+  line-height: 1.2;
+  margin: 12px 0 8px;
+}
+
+.lead {
+  color: #fff;
+  font-weight: 600;
+}
+
+.muted,
+.copy {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* ==============================
+   WELCOME SCREEN
+============================== */
+
+.hero-art {
+  height: 180px;
+  margin: 24px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  max-width: 360px;
+}
+
+.hero-art span {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 16px;
+  background: #ffffff10;
+  border: 1px solid #ffffff19;
+  font-size: 30px;
+  transform: rotate(-5deg);
+}
+
+.hero-art span:nth-child(even) {
+  transform: rotate(6deg);
+}
+
+.hero-art .hero-main {
+  width: 100px;
+  height: 100px;
+  font-size: 55px;
+  background: #ed293927;
+  border-color: #ed293966;
+}
+
+.copy {
+  max-width: 390px;
+  margin: 0 auto 22px;
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+.btn {
+  border: 0;
+  border-radius: 12px;
+  padding: 16px 20px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .2s, background .2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.primary {
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 9px 24px #ed293944;
+}
+
+.primary:hover {
+  background: #ff4050;
+}
+
+.full {
+  width: 100%;
+}
+
+.secondary {
+  background: #2a3d5d;
+  color: #fff;
+  margin-top: 12px;
+}
+
+.features {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+.features span {
+  background: #ffffff0d;
+  border: 1px solid #ffffff13;
+  padding: 9px 11px;
+  border-radius: 8px;
+  color: #cbd5e3;
+  font-size: 10px;
+}
+
+.fineprint {
+  font-size: 10px;
+  color: #7889a3;
+  margin-top: 32px;
+}
+
+/* ==============================
+   REGISTRATION PANEL
+============================== */
+
+.panel {
+  background: var(--panel);
+  border: 1px solid #ffffff12;
+  border-radius: 16px;
+  padding: 22px;
+  text-align: left;
+  margin: 25px 0 15px;
+}
+
+.panel label:not(.consent) {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  color: #c9d5e5;
+}
+
+.phone-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border-radius: 9px;
+  padding: 4px 10px;
+  margin-top: 10px;
+}
+
+.phone-field span {
+  white-space: nowrap;
+  color: #17243b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.phone-field input {
+  min-width: 0;
+  width: 100%;
+  padding: 12px 4px;
+  border: 0;
+  outline: 0;
+  color: #17243b;
+  font-size: 16px;
+}
+
+.hint {
+  font-size: 10px;
+  color: #aebbd0;
+  margin: 8px 0 20px;
+}
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: #c4cede;
+  font-size: 10px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.consent input {
+  accent-color: var(--red);
+  margin-top: 4px;
+}
+
+.error {
+  color: #ff7782;
+  font-size: 11px;
+  min-height: 16px;
+}
+
+.text-btn {
+  border: 0;
+  background: none;
+  color: #aebbd0;
+  padding: 12px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+/* ==============================
+   GAME INSTRUCTIONS
+============================== */
+
+.instructions {
+  display: grid;
+  gap: 12px;
+  text-align: left;
+  margin: 25px 0;
+}
+
+.instructions article {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--panel);
+  border: 1px solid #ffffff12;
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.instructions article > span {
+  font-size: 27px;
+}
+
+.instructions b {
+  font-size: 13px;
+}
+
+.instructions p {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 3px 0 0;
+}
+
+/* ==============================
+   GAME HEADER AND TIMER
+============================== */
+
+.game-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+}
+
+.game-head h2 {
+  font-size: 24px;
+}
+
+.timer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 13px;
+  border: 1px solid #ed293966;
+  border-radius: 10px;
+  background: #ed293922;
+}
+
+.timer small,
+.stats small,
+.result-stats small {
+  font-size: 9px;
+  letter-spacing: .5px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.timer strong {
+  font-size: 24px;
+}
+
+.timer.warning {
+  animation: pulse .5s infinite alternate;
+}
+
+@keyframes pulse {
+  to {
+    background: #ed293966;
+    transform: scale(1.05);
+  }
+}
+
+/* ==============================
+   GAME SCORE
+============================== */
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+  background: var(--panel);
+  padding: 14px 17px;
+  border-radius: 12px;
+  margin: 18px 0;
+}
+
+.stats div,
+.result-stats div {
+  display: grid;
+  gap: 4px;
+}
+
+.stats b {
+  font-size: 19px;
+}
+
+/* ==============================
+   RNG CARD FLIPPING SYSTEM
+============================== */
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 11px;
+  max-width: 430px;
+  width: 100%;
+  margin: auto;
+}
+
+.game-card {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  position: relative;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+
+  perspective: 1000px;
+  -webkit-perspective: 1000px;
+
+  touch-action: manipulation;
+}
+
+.card-inner {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+
+  transform: rotateY(0deg);
+  -webkit-transform: rotateY(0deg);
+
+  transition: transform .6s ease;
+  -webkit-transition: -webkit-transform .6s ease;
+}
+
+/* FLIP THE CARD */
+
+.game-card.flipped .card-inner,
+.game-card.matched .card-inner {
+  transform: rotateY(180deg);
+  -webkit-transform: rotateY(180deg);
+}
+
+/* CARD FACES */
+
+.face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+  overflow: hidden;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* RED BACK SIDE */
+
+.face.back {
+  background: linear-gradient(145deg, #f33b4a, #a81728);
+  border: 1px solid #ff8290;
+  font-size: 22px;
+  font-weight: 900;
+  box-shadow: 0 5px 15px #0003;
+
+  transform: rotateY(0deg);
+  -webkit-transform: rotateY(0deg);
+}
+
+/* ACCESSORY FRONT SIDE */
+
+.face.front {
+  background: #f3f5f9;
+  color: #15223a;
+  font-size: clamp(25px, 7vw, 42px);
+
+  transform: rotateY(180deg);
+  -webkit-transform: rotateY(180deg);
+}
+
+/* MATCHED CARD */
+
+.game-card.matched .face.front {
+  background: #c9f7d7;
+  border: 2px solid #46ce78;
+}
+
+.game-card:disabled {
+  cursor: default;
+}
+
+.game-note {
+  margin-top: 18px;
+  font-size: 11px;
+}
+
+/* ==============================
+   RESULT SCREEN
+============================== */
+
+.result-emoji {
+  font-size: 76px;
+  margin: 22px 0 12px;
+  animation: bob 2s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.result-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  background: var(--panel);
+  padding: 22px 10px;
+  border-radius: 14px;
+  margin: 25px 0;
+}
+
+.result-stats b {
+  font-size: 21px;
+  margin-top: 5px;
+}
+
+.centered {
+  text-align: center;
+  color: #cbd5e3;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* ==============================
+   MOBILE RESPONSIVENESS
+============================== */
+
+@media (max-width: 390px) {
+
+  body {
+    padding: 12px 8px;
+  }
+
+  .screen {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  .logo {
+    width: 115px;
+    height: 50px;
+  }
+
+  .campaign {
+    font-size: 8px;
+    letter-spacing: 1px;
+    padding: 7px 9px;
+  }
+
+  .game-grid {
+    gap: 7px;
+  }
+
+  .face {
+    border-radius: 9px;
+  }
+
+  .result-stats {
+    padding: 18px 5px;
+  }
+
+  .result-stats b {
+    font-size: 18px;
+  }
+
+  .result-stats small {
+    font-size: 8px;
+  }
+}
+
+/* ==============================
+   REDUCED MOTION ACCESSIBILITY
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .card-inner {
+    transition-duration: .01ms;
+  }
+
+}
